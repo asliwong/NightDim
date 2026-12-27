@@ -1,4 +1,5 @@
-﻿// NightDim 一键护眼面板 v1.4.2 (.NET Framework 4.8 WinForms)
+﻿// NightDim 一键护眼面板 v1.4.3 (.NET Framework 4.8 WinForms)
+// v1.4.3 新增：面板「支持一下」按钮，微信收款码嵌入 exe，点击弹出，自愿打赏不拦功能。
 // v1.4.2 新增：启动时后台查 GitHub Releases 最新版，有新版时面板标题旁出现可点击链接
 //   + 托盘气泡/菜单提示，点击打开 Release 页；无网/失败/无新版一律静默，不打扰。
 // 窗口模式三选一：
@@ -21,8 +22,8 @@ using System.Threading;
 using System.Windows.Forms;
 using Microsoft.Win32;
 
-[assembly: AssemblyVersion("1.4.2.0")]
-[assembly: AssemblyFileVersion("1.4.2.0")]
+[assembly: AssemblyVersion("1.4.3.0")]
+[assembly: AssemblyFileVersion("1.4.3.0")]
 [assembly: AssemblyTitle("NightDim 一键护眼")]
 
 namespace NightDim
@@ -447,7 +448,7 @@ namespace NightDim
         }
 
         Row rowB, rowV, rowM, rowW;
-        Button eyeBtn, darkBtn, exitBtn;
+        Button eyeBtn, darkBtn, exitBtn, tipsDonate;
         CheckBox chkStartup, chkTop, chkAuto, chkDesk;
         Label lblAuto;
         NotifyIcon tray;
@@ -455,7 +456,7 @@ namespace NightDim
         Label updateLink;
         string updateUrl;
         bool updateCheckStarted;
-        const string CurrentVersion = "1.4.2";
+        const string CurrentVersion = "1.4.3";
         const string LatestReleaseApi = "https://api.github.com/repos/asliwong/NightDim/releases/latest";
         const string LatestReleasePage = "https://github.com/asliwong/NightDim/releases/latest";
         ToolTip tips;
@@ -687,6 +688,17 @@ namespace NightDim
             darkBtn.SetBounds(152, 222, 104, 34);
             darkBtn.Click += delegate { ToggleDark(); };
             Controls.Add(darkBtn);
+
+            Button donateBtn = new Button();
+            donateBtn.Text = "支持一下";
+            donateBtn.FlatStyle = FlatStyle.Flat;
+            donateBtn.FlatAppearance.BorderColor = Color.FromArgb(70, 70, 76);
+            donateBtn.ForeColor = Color.FromArgb(140, 230, 180);
+            donateBtn.Font = new Font("Microsoft YaHei UI", 9F);
+            donateBtn.SetBounds(264, 222, 120, 34);
+            donateBtn.Click += delegate { ShowDonate(); };
+            Controls.Add(donateBtn);
+            tipsDonate = donateBtn;
 
             exitBtn = new Button();
             exitBtn.Text = "退出";
@@ -1823,6 +1835,52 @@ namespace NightDim
                 try { tray.ShowBalloonTip(8000, "NightDim 有新版 v" + ver, "当前 v" + CurrentVersion + "，点击打开下载页", ToolTipIcon.Info); } catch { }
             }
             catch { }
+        }
+
+        void ShowDonate()
+        {
+            // 自愿打赏：收款码嵌入 exe 资源，不打赏也全功能可用，只弹码不拦操作
+            Form win = new Form();
+            win.Text = "支持一下";
+            win.FormBorderStyle = FormBorderStyle.FixedDialog;
+            win.MaximizeBox = false;
+            win.MinimizeBox = false;
+            win.StartPosition = FormStartPosition.CenterScreen;
+            win.ClientSize = new Size(340, 420);
+            win.BackColor = Color.White;
+            win.TopMost = true;
+            Label tip = new Label();
+            tip.Text = "觉得好用，微信扫码请作者喝杯茶\n不打赏也全功能可用，谢谢支持";
+            tip.TextAlign = ContentAlignment.MiddleCenter;
+            tip.Font = new Font("Microsoft YaHei UI", 10F);
+            tip.SetBounds(10, 12, 320, 48);
+            win.Controls.Add(tip);
+            PictureBox pic = new PictureBox();
+            pic.SetBounds(30, 66, 280, 280);
+            pic.SizeMode = PictureBoxSizeMode.Zoom;
+            try
+            {
+                using (Stream st = Assembly.GetExecutingAssembly().GetManifestResourceStream("donate_qr.png"))
+                {
+                    if (st != null) pic.Image = Image.FromStream(st);
+                }
+            }
+            catch { }
+            if (pic.Image == null)
+            {
+                Label miss = new Label();
+                miss.Text = "收款码加载失败";
+                miss.TextAlign = ContentAlignment.MiddleCenter;
+                miss.SetBounds(30, 180, 280, 30);
+                win.Controls.Add(miss);
+            }
+            win.Controls.Add(pic);
+            Button ok = new Button();
+            ok.Text = "关闭";
+            ok.SetBounds(130, 360, 80, 34);
+            ok.Click += delegate { win.Close(); };
+            win.Controls.Add(ok);
+            win.ShowDialog();
         }
 
         void OpenUpdatePage()

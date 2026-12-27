@@ -4,7 +4,7 @@ Windows 桌面小面板：一个窗口调齐亮度、音量、麦克风和暖色
 
 A tiny Windows desktop panel: brightness, volume, microphone and warm tint in one window. One click dims everything for the night. Single exe, no installer.
 
-当前版本 / Version: **v1.4.2**
+当前版本 / Version: **v1.4.3**
 
 ## 功能 / Features
 
@@ -26,6 +26,8 @@ A tiny Windows desktop panel: brightness, volume, microphone and warm tint in on
   **Non-topmost mode**: turn off desktop pinning for a normal window, or turn both off for an always-on-top floater
 - **更新检测**（v1.4.2 新增）：启动时后台查 GitHub Releases，有新版时面板标题旁出现「有新版，点击下载」链接，托盘也会弹气泡并在右键菜单加一项，点击打开下载页；无网或检查失败时静默，不弹窗打扰
   **Update check** (new in v1.4.2): on startup it checks GitHub Releases in the background; if a newer version exists, a clickable download link appears on the panel plus a tray balloon and menu item. Offline or failed checks stay silent
+- **支持一下**（v1.4.3 新增）：面板按钮点击弹出微信收款码，自愿打赏，不打赏也全功能可用
+  **Support** (new in v1.4.3): panel button shows a WeChat tip QR code; optional, all features stay free
 - **开机自启**、托盘常驻、单实例（重复运行只唤起已有面板）
   **Start with Windows**, tray resident, single instance (re-launching just summons the panel)
 
@@ -105,7 +107,7 @@ The source is a single file, `NightDim.cs`. On Windows, double-click `build.bat`
 
 ## 更新日志 / Changelog
 
-- **v1.4.2**：新增启动时更新检测（GitHub Releases），有新版时面板链接 + 托盘气泡/菜单提示，点击打开下载页，无网静默。
+- **v1.4.3**：新增启动时更新检测（GitHub Releases），有新版时面板链接 + 托盘气泡/菜单提示，点击打开下载页，无网静默。
   Added startup update check against GitHub Releases with a clickable panel link and tray notification; silent when offline.
 - **v1.4.1**：修复「钉死桌面」在 Win+D 后消失的问题（去可最小化样式 + owner 设为桌面 + 沉到桌面正上方 + 拦截最小化 + 快巡检）。
   Fixed desktop-pinned panel disappearing after Win+D.
